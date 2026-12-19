@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faizan Ahmed — Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono for subtle meta/tech tags -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            canvas: '#f8fbff',
+            surface: '#eef5fc',
+            'surface-soft': '#f2f7fd',
+            line: '#d6e4f5',
+            navy: '#0f2540',
+            slateblue: '#4a627d',
+            accent: '#1e5aa8',
+            'accent-soft': '#3b82c4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Gentle view switching without heavy motion */
+    .view-section {
+      transition: opacity 200ms ease-in-out;
+    }
+    .view-hidden {
+      display: none;
+      opacity: 0;
+    }
+    .view-visible {
+      display: block;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fbff] text-[#0f2540] font-sans antialiased selection:bg-[#d6e4f5] selection:text-[#0f2540] min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR
+       Minimal sticky header with fine 1px blue border.
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#ffffff]/90 backdrop-blur-sm border-b border-[#d6e4f5]">
+    <nav class="max-w-4xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
+      <!-- Brand / Name -->
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="text-base font-semibold tracking-tight text-[#0f2540] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-md px-1 py-0.5"
+      >
+        Faizan Ahmed
+      </button>
+
+      <!-- Navigation Links -->
+      <ul class="flex items-center space-x-5 sm:space-x-7 text-sm">
+        <li>
+          <button
+            type="button"
+            data-nav="home"
+            onclick="navigateTo('home')"
+            class="nav-link py-1 text-[#0f2540] font-medium border-b border-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
+          >
+            Home
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-nav="tech"
+            onclick="navigateTo('tech')"
+            class="nav-link py-1 text-[#4a627d] hover:text-[#0f2540] border-b border-transparent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
+          >
+            Tech
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-nav="design"
+            onclick="navigateTo('design')"
+            class="nav-link py-1 text-[#4a627d] hover:text-[#0f2540] border-b border-transparent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
+          >
+            Design
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            onclick="scrollToContact()"
+            class="py-1 text-[#4a627d] hover:text-[#0f2540] border-b border-transparent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
+          >
+            Contact
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       Three dedicated views: HOME, TECH, and DESIGN.
+       ===================================================================== -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-6 sm:px-8 py-14 sm:py-20">
+
+    <!-- ===================================================================
+         VIEW 1: HOME PAGE
+         =================================================================== -->
+    <div id="view-home" class="view-section view-visible space-y-16 sm:space-y-20">
+
+      <!-- 1. General Introduction (Hero) -->
+      <section aria-labelledby="intro-heading" class="max-w-3xl">
+        <h1 id="intro-heading" class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#0f2540]">
+          Faizan Ahmed
+        </h1>
+        <p class="mt-2 font-mono text-xs sm:text-sm text-[#1e5aa8]">
+          Computer Science &amp; Business Systems (CSBS) Student &middot; Heritage Institute of Technology, Kolkata
+        </p>
+        <p class="mt-6 text-base sm:text-[17px] leading-relaxed text-[#4a627d]">
+          Undergraduate student working at the intersection of AI engineering, research, software projects, and visual
+          design. Alongside building machine learning and backend systems, I bring 6&ndash;7 years of experience in
+          graphic design, video editing, and videography&mdash;combining technical problem-solving with clean visual
+          communication.
+        </p>
+      </section>
+
+      <!-- 2. Two Primary Options: TECH & DESIGN -->
+      <section aria-label="Portfolio Areas">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Card 1: TECH -->
+          <button
+            type="button"
+            onclick="navigateTo('tech')"
+            class="group text-left flex flex-col justify-between p-8 rounded-xl bg-[#eef5fc]/80 hover:bg-[#eef5fc] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-[#1e5aa8]">
+                  01 / Tech
+                </span>
+                <span
+                  class="text-[#1e5aa8] transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  &rarr;
+                </span>
+              </div>
+              <h2 class="mt-4 text-2xl font-semibold tracking-tight text-[#0f2540]">
+                TECH
+              </h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#4a627d]">
+                AI engineering, computer vision, backend systems, and web projects.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#d6e4f5]">
+              <span class="text-sm font-medium text-[#1e5aa8] group-hover:text-[#0f2540] transition-colors">
+                View Tech Projects &rarr;
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 2: DESIGN -->
+          <button
+            type="button"
+            onclick="navigateTo('design')"
+            class="group text-left flex flex-col justify-between p-8 rounded-xl bg-[#eef5fc]/80 hover:bg-[#eef5fc] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-[#1e5aa8]">
+                  02 / Design
+                </span>
+                <span
+                  class="text-[#1e5aa8] transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  &rarr;
+                </span>
+              </div>
+              <h2 class="mt-4 text-2xl font-semibold tracking-tight text-[#0f2540]">
+                DESIGN
+              </h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#4a627d]">
+                Graphic design, posters, video editing, and social carousels.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#d6e4f5]">
+              <span class="text-sm font-medium text-[#1e5aa8] group-hover:text-[#0f2540] transition-colors">
+                View Design Work &rarr;
+              </span>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- 3. Academics, Achievements & Miscellaneous -->
+      <section aria-label="Academics, Achievements, and Miscellaneous" class="pt-12 border-t border-[#d6e4f5] space-y-12">
+
+        <!-- Row 1: Academics -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+          <div class="md:col-span-4">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+              Academics
+            </h3>
+          </div>
+          <div class="md:col-span-8 space-y-3.5">
+            <div>
+              <p class="text-base font-medium text-[#0f2540]">
+                B.Tech in Computer Science and Business Systems (CSBS)
+              </p>
+              <p class="text-sm text-[#4a627d] mt-0.5">
+                Heritage Institute of Technology, Kolkata
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs text-[#1e5aa8] bg-[#f2f7fd] border border-[#d6e4f5] px-3 py-1 rounded-md">
+                YGPA: 7.52
+              </span>
+              <span class="font-mono text-xs text-[#1e5aa8] bg-[#f2f7fd] border border-[#d6e4f5] px-3 py-1 rounded-md">
+                Class XII (12th): 82%
+              </span>
+              <span class="font-mono text-xs text-[#1e5aa8] bg-[#f2f7fd] border border-[#d6e4f5] px-3 py-1 rounded-md">
+                Class X (10th): 91%
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Achievements & Involvement -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 pt-10 border-t border-[#d6e4f5]/80">
+          <div class="md:col-span-4">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+              Achievements &amp; Involvement
+            </h3>
+          </div>
+          <div class="md:col-span-8">
+            <ul class="space-y-3 text-sm leading-relaxed text-[#4a627d]">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+                <span><strong class="font-medium text-[#0f2540]">1st Place</strong> &mdash; HITK Poster Competition</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+                <span><strong class="font-medium text-[#0f2540]">2nd Place</strong> &mdash; THC Poster Competition</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+                <span><strong class="font-medium text-[#0f2540]">Design Team Member</strong> &mdash; HULT Prize HITK (certificates, polo jersey, SANKALP health event)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+                <span><strong class="font-medium text-[#0f2540]">Design Contributor</strong> &mdash; PyTorch Community Kolkata</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+                <span><strong class="font-medium text-[#0f2540]">Video Editor &amp; Graphics Designer</strong> &mdash; Previously at Anonymous Legion</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+                <span><strong class="font-medium text-[#0f2540]">Campus Leadership</strong> &mdash; Applied for roles including AWS Student Builder Founding Core Design Lead</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Contact Section (Email + Social Brand Logo Icons) -->
+      <section id="contact" aria-labelledby="contact-heading" class="p-6 sm:p-7 rounded-xl bg-[#ffffff] border border-[#d6e4f5] scroll-mt-24">
+        <h3 id="contact-heading" class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+          Contact
+        </h3>
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <!-- Email & Copy Button -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              id="email-address"
+              href="mailto:faizanahmed24072000@gmail.com"
+              class="text-base sm:text-lg font-medium text-[#0f2540] hover:text-[#1e5aa8] transition-colors break-all"
+            >
+              faizanahmed24072000@gmail.com
+            </a>
+            <button
+              type="button"
+              id="copy-email-btn"
+              onclick="copyEmail()"
+              class="font-mono px-3 py-1 text-xs rounded-md bg-[#f2f7fd] border border-[#d6e4f5] text-[#4a627d] hover:text-[#1e5aa8] hover:border-[#3b82c4] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+              aria-label="Copy email address"
+            >
+              Copy
+            </button>
+          </div>
+
+          <!-- Social Profile Logo Icons Only -->
+          <div class="flex items-center gap-2.5" aria-label="Social Profiles">
+            <!-- GitHub -->
+            <a
+              href="https://github.com/FaiXanAhm3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              class="w-10 h-10 rounded-lg border border-[#d6e4f5] bg-[#f8fbff] text-[#1e5aa8] hover:bg-[#eef5fc] hover:text-[#0f2540] hover:border-[#3b82c4] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/in/faizan-ahmed-5411872b5/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              class="w-10 h-10 rounded-lg border border-[#d6e4f5] bg-[#f8fbff] text-[#1e5aa8] hover:bg-[#eef5fc] hover:text-[#0f2540] hover:border-[#3b82c4] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+
+            <!-- Behance -->
+            <a
+              href="https://www.behance.net/faizanahmed215/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Behance"
+              title="Behance"
+              class="w-10 h-10 rounded-lg border border-[#d6e4f5] bg-[#f8fbff] text-[#1e5aa8] hover:bg-[#eef5fc] hover:text-[#0f2540] hover:border-[#3b82c4] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8.84 10.89c.98-.46 1.54-1.28 1.54-2.43 0-2.16-1.62-3.21-4.18-3.21H1.5v13.5h5.08c2.77 0 4.58-1.35 4.58-3.93 0-1.78-.85-3.32-2.32-3.93zM4.1 7.42h1.85c1.1 0 1.8.43 1.8 1.38 0 .99-.69 1.42-1.78 1.42H4.1V7.42zm2.16 9.16H4.1v-3.28h2.21c1.31 0 2.13.52 2.13 1.68 0 1.15-.84 1.6-2.18 1.6zm9.24-9.55h4.88V5.58H15.5v1.45zm2.47 1.33c-3.04 0-5.13 2.18-5.13 5.29 0 3.24 2.02 5.31 5.25 5.31 2.27 0 3.97-1.08 4.65-2.99h-2.37c-.38.74-1.15 1.13-2.16 1.13-1.57 0-2.66-.93-2.77-2.61h7.56c.06-.35.09-.75.09-1.15 0-3.11-1.91-4.98-4.92-4.98h-.2zm-2.5 4.21c.19-1.39 1.14-2.29 2.48-2.29 1.36 0 2.26.91 2.41 2.29h-4.89z" />
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com/introvert_faizan/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              title="Instagram"
+              class="w-10 h-10 rounded-lg border border-[#d6e4f5] bg-[#f8fbff] text-[#1e5aa8] hover:bg-[#eef5fc] hover:text-[#0f2540] hover:border-[#3b82c4] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: TECH PAGE
+         =================================================================== -->
+    <div id="view-tech" class="view-section view-hidden space-y-12">
+
+      <!-- Back Navigation & Page Header -->
+      <div class="space-y-6">
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="inline-flex items-center gap-1.5 text-sm text-[#4a627d] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Home</span>
+        </button>
+
+        <div class="max-w-2xl">
+          <h1 class="text-3xl font-semibold tracking-tight text-[#0f2540]">
+            Tech
+          </h1>
+          <p class="mt-2.5 text-base leading-relaxed text-[#4a627d]">
+            Selected AI engineering, computer vision, backend, and web development projects.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tech Projects Grid (No External Links) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Tech Project 1: APA -->
+        <article class="flex flex-col justify-between p-6 rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors">
+          <div>
+            <h2 class="text-lg font-semibold text-[#0f2540]">
+              APA (Artificial Personal Assistant)
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#4a627d]">
+              Local, privacy-focused AI assistant that reads, summarizes, and prioritizes email semantically without
+              relying on hard-coded keywords, evolving toward personal context, open-loop visibility, and task/idea
+              management.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#d6e4f5]/70 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Python</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Groq</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">qwen/qwen3-32b</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Local AI</span>
+          </div>
+        </article>
+
+        <!-- Tech Project 2: Marine Debris Detection -->
+        <article class="flex flex-col justify-between p-6 rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors">
+          <div>
+            <h2 class="text-lg font-semibold text-[#0f2540]">
+              Marine Debris Detection
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#4a627d]">
+              YOLO object detection training and validation on seabed imagery to identify and geotag underwater hazards
+              such as derelict crab pots, developed as an SIH hackathon project.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#d6e4f5]/70 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">YOLO</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Computer Vision</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Python</span>
+          </div>
+        </article>
+
+        <!-- Tech Project 3: CampusTrace -->
+        <article class="flex flex-col justify-between p-6 rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors">
+          <div>
+            <h2 class="text-lg font-semibold text-[#0f2540]">
+              CampusTrace
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#4a627d]">
+              Responsible for Python backend development, client-server request handling, and understanding repository
+              architecture.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#d6e4f5]/70 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Python</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Backend</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Client-Server</span>
+          </div>
+        </article>
+
+        <!-- Tech Project 4: Lost & Found Web Portal -->
+        <article class="flex flex-col justify-between p-6 rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors">
+          <div>
+            <h2 class="text-lg font-semibold text-[#0f2540]">
+              Lost &amp; Found Web Portal
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#4a627d]">
+              Web application built to report, track, and match lost and found items with relational database storage.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#d6e4f5]/70 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">HTML</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">CSS</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">Python</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#eef5fc] text-[#1e5aa8] border border-[#d6e4f5]">MySQL</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================
+         VIEW 3: DESIGN PAGE
+         =================================================================== -->
+    <div id="view-design" class="view-section view-hidden space-y-12">
+
+      <!-- Back Navigation & Page Header -->
+      <div class="space-y-6">
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="inline-flex items-center gap-1.5 text-sm text-[#4a627d] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Home</span>
+        </button>
+
+        <div>
+          <h1 class="text-3xl font-semibold tracking-tight text-[#0f2540]">
+            Design
+          </h1>
+        </div>
+      </div>
+
+      <!-- Design Experience Section -->
+      <section aria-labelledby="design-exp-heading" class="p-6 sm:p-7 rounded-xl bg-[#eef5fc]/70 border border-[#d6e4f5]">
+        <h2 id="design-exp-heading" class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+          Experience
+        </h2>
+        <p class="mt-2.5 text-base leading-relaxed text-[#0f2540]">
+          Working currently in the design team in HULT PRIZE HITK, PREVIOUSLY WORKED AS VIDEO EDITOR AND GRAPHICS DESIGNER FOR ANONYMOUS LEGION.
+        </p>
+      </section>
+
+      <!-- Design Achievements Section -->
+      <section aria-labelledby="design-ach-heading" class="p-6 sm:p-7 rounded-xl bg-[#ffffff] border border-[#d6e4f5]">
+        <h2 id="design-ach-heading" class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+          Achievements
+        </h2>
+        <ul class="mt-3 space-y-2.5 text-sm sm:text-base text-[#4a627d]">
+          <li class="flex items-start gap-2.5">
+            <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+            <span><strong class="font-medium text-[#0f2540]">1st Place</strong> &mdash; HITK Poster Competition</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+            <span><strong class="font-medium text-[#0f2540]">2nd Place</strong> &mdash; THC Poster Competition</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+            <span><strong class="font-medium text-[#0f2540]">6&ndash;7 Years of Experience</strong> &mdash; Graphic design, video editing, and videography</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+            <span><strong class="font-medium text-[#0f2540]">PyTorch Community Kolkata</strong> &mdash; Design team contributor</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-[#3b82c4] mt-0.5" aria-hidden="true">&bull;</span>
+            <span><strong class="font-medium text-[#0f2540]">Tools</strong> &mdash; Canva, Premiere Pro, Figma, and After Effects</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Selected Work Showcase -->
+      <section aria-labelledby="selected-work-heading" class="pt-4 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#d6e4f5] pb-5">
+          <h2 id="selected-work-heading" class="text-xl font-semibold tracking-tight text-[#0f2540]">
+            Selected Work
+          </h2>
+
+          <!-- Subtle Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter design work">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="filterDesignWork('all')"
+              class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#1e5aa8] text-[#ffffff] border border-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-filter="posters"
+              onclick="filterDesignWork('posters')"
+              class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#f2f7fd] text-[#4a627d] border border-[#d6e4f5] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              Posters
+            </button>
+            <button
+              type="button"
+              data-filter="videos"
+              onclick="filterDesignWork('videos')"
+              class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#f2f7fd] text-[#4a627d] border border-[#d6e4f5] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              Videos
+            </button>
+            <button
+              type="button"
+              data-filter="carousels"
+              onclick="filterDesignWork('carousels')"
+              class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#f2f7fd] text-[#4a627d] border border-[#d6e4f5] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+            >
+              Carousels
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBSECTION 1: POSTERS (11 Items) -->
+        <div id="design-group-posters" class="design-group space-y-5">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+              Posters &amp; Graphics
+            </h3>
+            <span class="font-mono text-[11px] text-[#4a627d]">Click any piece to enlarge</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Poster 01: The Hindustan Times -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/the-hindustan-times.webp', 'The Hindustan Times — Editorial Poster')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge The Hindustan Times editorial poster"
+              >
+                <img
+                  src="assets/posters/web/the-hindustan-times.webp"
+                  alt="The Hindustan Times vintage newspaper editorial poster"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">The Hindustan Times</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Vintage broadsheet editorial poster titled &ldquo;India&rsquo;s Awakening: Struggle, Change, and Consciousness.&rdquo;
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Editorial</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 02: Apple x Lego -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/apple-x-lego.webp', 'Apple × Lego — iPad Block')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Apple x Lego poster"
+              >
+                <img
+                  src="assets/posters/web/apple-x-lego.webp"
+                  alt="Apple x Lego iPad Block concept poster"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Apple &times; Lego &mdash; iPad Block</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Concept brand collaboration poster: &ldquo;Build in blocks, Think in pixels.&rdquo;
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Brand Mashup</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 03: Where Is My Train x Doraemon -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/where-is-my-train-x-doraemon.webp', 'Where Is My Train × Doraemon')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Where Is My Train x Doraemon poster"
+              >
+                <img
+                  src="assets/posters/web/where-is-my-train-x-doraemon.webp"
+                  alt="Where Is My Train x Doraemon promotional poster"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Where Is My Train &times; Doraemon</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Playful promotional mashup poster showcasing live train tracking and Howrah route visuals.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Brand Mashup</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 04: Shubho Bijoya Post -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/bijoya-post.webp', 'Shubho Bijoya Post — Hult Prize HITK')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Shubho Bijoya post"
+              >
+                <img
+                  src="assets/posters/web/bijoya-post.webp"
+                  alt="Shubho Bijoya festive post for Hult Prize HITK"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Shubho Bijoya Post</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Festive Durga Puja &amp; Bijoya social media greeting created for Hult Prize HITK.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Hult Prize HITK</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 05: Christmas Post -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/christmas-post.webp', 'Merry Christmas Post — Hult Prize HITK')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Merry Christmas post"
+              >
+                <img
+                  src="assets/posters/web/christmas-post.webp"
+                  alt="Merry Christmas social post for Hult Prize HITK"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Merry Christmas Post</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Holiday greeting post designed for Hult Prize HITK social channels.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Hult Prize HITK</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 06: Christmas Instagram Story -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/christmas-instagram-story.webp', 'Christmas Instagram Story — Hult Prize HITK')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Christmas Instagram story"
+              >
+                <img
+                  src="assets/posters/web/christmas-instagram-story.webp"
+                  alt="Christmas vertical Instagram story for Hult Prize HITK"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Christmas Instagram Story</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Vertical 9:16 holiday story graphic crafted for Hult Prize HITK.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Hult Prize HITK</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">9:16 Story</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 07: Design Team ID Card -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/id-card.webp', 'Design Team ID Card — Hult Prize HITK')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Design Team ID card mockup"
+              >
+                <img
+                  src="assets/posters/web/id-card.webp"
+                  alt="Hult Prize HITK Design Team ID card front and back mockup"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Design Team ID Card</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Front and back ID badge and lanyard mockup designed for Hult Prize HITK members.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Hult Prize HITK</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Identity</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 08: Deputy Campus Director ID Card -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/id-card-2.webp', 'Deputy Campus Director ID Card — Hult Prize HITK')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Deputy Campus Director ID card template"
+              >
+                <img
+                  src="assets/posters/web/id-card-2.webp"
+                  alt="Hult Prize HITK Deputy Campus Director ID card template"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Campus Director ID Template</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Reusable Deputy Campus Director badge and QR-code back template for Hult Prize HITK.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Hult Prize HITK</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Identity</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 09: Polo Jersey Design -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/t-shirt-design.webp', 'Official Polo Jersey Design — Hult Prize HITK')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Polo Jersey design mockup"
+              >
+                <img
+                  src="assets/posters/web/t-shirt-design.webp"
+                  alt="Hult Prize HITK black polo jersey front and back mockup"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Official Polo Jersey Design</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Front and back black team polo jersey mockup designed for Hult Prize HITK.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Hult Prize HITK</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Merch</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 10: Raksha Bandhan -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/raksha-bandhan.webp', 'Raksha Bandhan Post — Anonymous Legion')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge Raksha Bandhan poster"
+              >
+                <img
+                  src="assets/posters/web/raksha-bandhan.webp"
+                  alt="Happy Raksha Bandhan poster for Anonymous Legion"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">Raksha Bandhan Post</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Illustrated festive greeting graphic created for Anonymous Legion.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Anonymous Legion</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Poster 11: World Environment Day -->
+            <article class="group flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors overflow-hidden">
+              <button
+                type="button"
+                onclick="openLightbox('assets/posters/web/world-environment-day.webp', 'World Environment Day Poster — Anonymous Legion')"
+                class="aspect-[3/4] w-full bg-[#f2f7fd] border-b border-[#d6e4f5] p-3 flex items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1e5aa8] cursor-zoom-in"
+                aria-label="Enlarge World Environment Day poster"
+              >
+                <img
+                  src="assets/posters/web/world-environment-day.webp"
+                  alt="World Environment Day June 5th awareness poster for Anonymous Legion"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+              <div class="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-sm font-semibold text-[#0f2540]">World Environment Day</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    June 5th conservation and cleanliness awareness poster for Anonymous Legion.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Anonymous Legion</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- SUBSECTION 2: VIDEOS (4 Vertical 9:16 Reels) -->
+        <div id="design-group-videos" class="design-group space-y-5 pt-2">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+              Videos
+            </h3>
+            <span class="font-mono text-[11px] text-[#4a627d]">Vertical Reels &middot; 9:16</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+            <!-- Video 01: Free Business Tools -->
+            <article class="flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] overflow-hidden">
+              <div class="relative aspect-[9/16] w-full bg-[#0f2540] border-b border-[#d6e4f5]">
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="assets/videos/thumbs/free-business-tools.jpg"
+                  class="portfolio-video w-full h-full object-cover"
+                >
+                  <source src="assets/videos/free-business-tools.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="p-3.5 flex-grow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-[#0f2540]">Free Business Tools</h4>
+                    <span class="font-mono text-[10px] text-[#4a627d] shrink-0 mt-0.5">00:38</span>
+                  </div>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Fast-paced reel highlighting free tools to start and run a business.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Anonymous Legion</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Video 02: Free Portfolio Website -->
+            <article class="flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] overflow-hidden">
+              <div class="relative aspect-[9/16] w-full bg-[#0f2540] border-b border-[#d6e4f5]">
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="assets/videos/thumbs/how-to-create-free-portfolio-website.jpg"
+                  class="portfolio-video w-full h-full object-cover"
+                >
+                  <source src="assets/videos/how-to-create-free-portfolio-website.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="p-3.5 flex-grow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-[#0f2540]">Free Portfolio Website</h4>
+                    <span class="font-mono text-[10px] text-[#4a627d] shrink-0 mt-0.5">00:49</span>
+                  </div>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Walkthrough reel showing how to build a portfolio website for free.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Anonymous Legion</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Video 03: Refine Your Instagram Page -->
+            <article class="flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] overflow-hidden">
+              <div class="relative aspect-[9/16] w-full bg-[#0f2540] border-b border-[#d6e4f5]">
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="assets/videos/thumbs/refine-your-instagram-page.jpg"
+                  class="portfolio-video w-full h-full object-cover"
+                >
+                  <source src="assets/videos/refine-your-instagram-page.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="p-3.5 flex-grow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-[#0f2540]">Refine Instagram Page</h4>
+                    <span class="font-mono text-[10px] text-[#4a627d] shrink-0 mt-0.5">00:25</span>
+                  </div>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Short-form motion edit breaking down what holds back Instagram reach.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Anonymous Legion</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Video 04: LinkedIn Profile Photo -->
+            <article class="flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] overflow-hidden">
+              <div class="relative aspect-[9/16] w-full bg-[#0f2540] border-b border-[#d6e4f5]">
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="assets/videos/thumbs/get-a-professional-picture-for-linkedin.jpg"
+                  class="portfolio-video w-full h-full object-cover"
+                >
+                  <source src="assets/videos/get-a-professional-picture-for-linkedin.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="p-3.5 flex-grow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-[#0f2540]">LinkedIn Profile Photo</h4>
+                    <span class="font-mono text-[10px] text-[#4a627d] shrink-0 mt-0.5">00:21</span>
+                  </div>
+                  <p class="mt-1 text-xs leading-relaxed text-[#4a627d]">
+                    Quick tutorial edit on creating a professional LinkedIn headshot.
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Anonymous Legion</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- SUBSECTION 3: CAROUSELS (1 Interactive 7-Slide Carousel) -->
+        <div id="design-group-carousels" class="design-group space-y-5 pt-2">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-[#1e5aa8]">
+            Carousels
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+            <!-- Carousel 01: Figma Resources -->
+            <article class="md:col-span-6 flex flex-col rounded-xl bg-[#ffffff] border border-[#d6e4f5] overflow-hidden" data-carousel="figma">
+              <div class="relative aspect-[4/5] w-full bg-[#eef5fc] overflow-hidden">
+                <div class="carousel-slide block w-full h-full" data-slide-index="0">
+                  <img src="assets/carousels/figma-carousel/slide-01.png" alt="Figma Resources Carousel — Slide 1: Cover" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </div>
+                <div class="carousel-slide hidden w-full h-full" data-slide-index="1">
+                  <img src="assets/carousels/figma-carousel/slide-02.png" alt="Figma Resources Carousel — Slide 2: madeinfigma" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </div>
+                <div class="carousel-slide hidden w-full h-full" data-slide-index="2">
+                  <img src="assets/carousels/figma-carousel/slide-03.png" alt="Figma Resources Carousel — Slide 3: segmentui" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </div>
+                <div class="carousel-slide hidden w-full h-full" data-slide-index="3">
+                  <img src="assets/carousels/figma-carousel/slide-04.png" alt="Figma Resources Carousel — Slide 4: componentful" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </div>
+                <div class="carousel-slide hidden w-full h-full" data-slide-index="4">
+                  <img src="assets/carousels/figma-carousel/slide-05.png" alt="Figma Resources Carousel — Slide 5: figcomponents" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </div>
+                <div class="carousel-slide hidden w-full h-full" data-slide-index="5">
+                  <img src="assets/carousels/figma-carousel/slide-06.png" alt="Figma Resources Carousel — Slide 6: untitledui" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </div>
+                <div class="carousel-slide hidden w-full h-full" data-slide-index="6">
+                  <img src="assets/carousels/figma-carousel/slide-07.png" alt="Figma Resources Carousel — Slide 7: Closing CTA" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <!-- Controls placed cleanly below the artwork so slide footers stay unobstructed -->
+              <div class="px-4 py-3 bg-[#f8fbff] border-t border-[#d6e4f5] flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="changeCarouselSlide('figma', -1)"
+                  class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#ffffff] border border-[#d6e4f5] text-[#0f2540] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+                  aria-label="Previous slide"
+                >
+                  &larr; Prev
+                </button>
+                <div class="flex items-center gap-2">
+                  <div class="carousel-dots flex items-center gap-1.5" aria-hidden="true">
+                    <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-[#1e5aa8]"></span>
+                    <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-[#d6e4f5]"></span>
+                    <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-[#d6e4f5]"></span>
+                    <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-[#d6e4f5]"></span>
+                    <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-[#d6e4f5]"></span>
+                    <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-[#d6e4f5]"></span>
+                    <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-[#d6e4f5]"></span>
+                  </div>
+                  <span class="carousel-counter font-mono text-[11px] text-[#4a627d]">1 / 7</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="changeCarouselSlide('figma', 1)"
+                  class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#ffffff] border border-[#d6e4f5] text-[#0f2540] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
+                  aria-label="Next slide"
+                >
+                  Next &rarr;
+                </button>
+              </div>
+            </article>
+
+            <!-- Companion details & slide index -->
+            <div class="md:col-span-6 p-6 rounded-xl bg-[#ffffff] border border-[#d6e4f5] space-y-4">
+              <div>
+                <h4 class="text-lg font-semibold text-[#0f2540]">Figma Resources Carousel</h4>
+                <p class="mt-2 text-sm leading-relaxed text-[#4a627d]">
+                  7-slide 4:5 social media carousel created for Anonymous Legion, curating practical Figma component libraries and UI kits with consistent glass-style framing and slide navigation cues.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#d6e4f5]/80">
+                <p class="font-mono text-[11px] uppercase tracking-widest text-[#1e5aa8] mb-2.5">
+                  Slides Included
+                </p>
+                <ol class="space-y-1.5 text-xs sm:text-sm text-[#4a627d]">
+                  <li><button type="button" onclick="goToCarouselSlide('figma', 0)" class="hover:text-[#1e5aa8] transition-colors text-left"><span class="font-mono text-[#1e5aa8] mr-2">01</span>Cover &mdash; Figma Resources</button></li>
+                  <li><button type="button" onclick="goToCarouselSlide('figma', 1)" class="hover:text-[#1e5aa8] transition-colors text-left"><span class="font-mono text-[#1e5aa8] mr-2">02</span>madeinfigma</button></li>
+                  <li><button type="button" onclick="goToCarouselSlide('figma', 2)" class="hover:text-[#1e5aa8] transition-colors text-left"><span class="font-mono text-[#1e5aa8] mr-2">03</span>segmentui</button></li>
+                  <li><button type="button" onclick="goToCarouselSlide('figma', 3)" class="hover:text-[#1e5aa8] transition-colors text-left"><span class="font-mono text-[#1e5aa8] mr-2">04</span>componentful</button></li>
+                  <li><button type="button" onclick="goToCarouselSlide('figma', 4)" class="hover:text-[#1e5aa8] transition-colors text-left"><span class="font-mono text-[#1e5aa8] mr-2">05</span>figcomponents</button></li>
+                  <li><button type="button" onclick="goToCarouselSlide('figma', 5)" class="hover:text-[#1e5aa8] transition-colors text-left"><span class="font-mono text-[#1e5aa8] mr-2">06</span>untitledui</button></li>
+                  <li><button type="button" onclick="goToCarouselSlide('figma', 6)" class="hover:text-[#1e5aa8] transition-colors text-left"><span class="font-mono text-[#1e5aa8] mr-2">07</span>Closing Call-to-Action</button></li>
+                </ol>
+              </div>
+              <div class="pt-3 flex flex-wrap gap-1.5">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">Anonymous Legion</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f2f7fd] text-[#1e5aa8] border border-[#d6e4f5]">4:5 Carousel</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL (for viewing posters & graphics at full size)
+       ===================================================================== -->
+  <div
+    id="lightbox-modal"
+    class="hidden fixed inset-0 z-50 bg-[#0f2540]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    onclick="if (event.target === this) closeLightbox();"
+  >
+    <div class="relative max-w-3xl w-full max-h-[90vh] flex flex-col items-center gap-3">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="self-end px-3 py-1.5 rounded-lg bg-[#ffffff] text-[#0f2540] border border-[#d6e4f5] font-mono text-xs hover:text-[#1e5aa8] hover:border-[#3b82c4] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]"
+        aria-label="Close enlarged image"
+      >
+        Close &times;
+      </button>
+      <img
+        id="lightbox-image"
+        src=""
+        alt=""
+        class="max-h-[78vh] w-auto max-w-full rounded-lg bg-[#ffffff] object-contain shadow-xl"
+      />
+      <p id="lightbox-caption" class="text-sm text-[#f8fbff] text-center"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       GLOBAL BOTTOM FOOTER
+       Minimal understated footer line.
+       ===================================================================== -->
+  <footer class="border-t border-[#d6e4f5] bg-[#ffffff]">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 py-6 text-center">
+      <p class="text-xs text-[#4a627d]">
+        &copy; 2026 Faizan Ahmed &middot; Built with simplicity.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT
+       Handles SPA view switching, design filters, carousel, lightbox, and copy.
+       ===================================================================== -->
+  <script>
+    let currentView = 'home';
+
+    /**
+     * Switches cleanly between 'home', 'tech', and 'design' views
+     * and scrolls to the top of the page.
+     * @param {'home' | 'tech' | 'design'} viewName
+     */
+    function navigateTo(viewName) {
+      currentView = viewName;
+      const views = ['home', 'tech', 'design'];
+
+      // Pause any playing video when leaving the design view
+      if (viewName !== 'design') {
+        document.querySelectorAll('.portfolio-video').forEach((v) => v.pause());
+      }
+
+      views.forEach((name) => {
+        const el = document.getElementById(`view-${name}`);
+        if (!el) return;
+
+        if (name === viewName) {
+          el.classList.remove('view-hidden');
+          el.classList.add('view-visible');
+        } else {
+          el.classList.remove('view-visible');
+          el.classList.add('view-hidden');
+        }
+      });
+
+      // Update active navigation link styling
+      const navButtons = document.querySelectorAll('.nav-link');
+      navButtons.forEach((btn) => {
+        const isTarget = btn.getAttribute('data-nav') === viewName;
+        if (isTarget) {
+          btn.classList.add('text-[#0f2540]', 'font-medium', 'border-[#1e5aa8]');
+          btn.classList.remove('text-[#4a627d]', 'border-transparent');
+        } else {
+          btn.classList.remove('text-[#0f2540]', 'font-medium', 'border-[#1e5aa8]');
+          btn.classList.add('text-[#4a627d]', 'border-transparent');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Switches to Home view if needed and smoothly scrolls to the Contact section.
+     */
+    function scrollToContact() {
+      if (currentView !== 'home') {
+        navigateTo('home');
+      }
+      setTimeout(() => {
+        const contactEl = document.getElementById('contact');
+        if (contactEl) {
+          contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    }
+
+    /**
+     * Filters the Selected Work subsections on the Design page.
+     * @param {'all' | 'posters' | 'videos' | 'carousels'} category
+     */
+    function filterDesignWork(category) {
+      const groups = ['posters', 'videos', 'carousels'];
+      groups.forEach((groupName) => {
+        const groupEl = document.getElementById(`design-group-${groupName}`);
+        if (!groupEl) return;
+        if (category === 'all' || category === groupName) {
+          groupEl.classList.remove('hidden');
+        } else {
+          groupEl.classList.add('hidden');
+          if (groupName === 'videos') {
+            groupEl.querySelectorAll('.portfolio-video').forEach((v) => v.pause());
+          }
+        }
+      });
+
+      const filterBtns = document.querySelectorAll('.design-filter-btn');
+      filterBtns.forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        if (isActive) {
+          btn.classList.add('bg-[#1e5aa8]', 'text-[#ffffff]', 'border-[#1e5aa8]');
+          btn.classList.remove('bg-[#f2f7fd]', 'text-[#4a627d]', 'border-[#d6e4f5]');
+        } else {
+          btn.classList.remove('bg-[#1e5aa8]', 'text-[#ffffff]', 'border-[#1e5aa8]');
+          btn.classList.add('bg-[#f2f7fd]', 'text-[#4a627d]', 'border-[#d6e4f5]');
+        }
+      });
+    }
+
+    /**
+     * Tracks and updates the active slide for interactive carousels.
+     */
+    const carouselState = { figma: 0 };
+
+    function goToCarouselSlide(carouselId, targetIndex) {
+      const container = document.querySelector(`[data-carousel="${carouselId}"]`);
+      if (!container) return;
+
+      const slides = container.querySelectorAll('.carousel-slide');
+      const dots = container.querySelectorAll('.carousel-dot');
+      const counter = container.querySelector('.carousel-counter');
+      const total = slides.length;
+      if (total === 0) return;
+
+      const nextIndex = ((targetIndex % total) + total) % total;
+      carouselState[carouselId] = nextIndex;
+
+      slides.forEach((slide, idx) => {
+        if (idx === nextIndex) {
+          slide.classList.remove('hidden');
+          slide.classList.add('block');
+        } else {
+          slide.classList.add('hidden');
+          slide.classList.remove('block');
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        if (idx === nextIndex) {
+          dot.classList.remove('bg-[#d6e4f5]');
+          dot.classList.add('bg-[#1e5aa8]');
+        } else {
+          dot.classList.remove('bg-[#1e5aa8]');
+          dot.classList.add('bg-[#d6e4f5]');
+        }
+      });
+
+      if (counter) {
+        counter.textContent = `${nextIndex + 1} / ${total}`;
+      }
+    }
+
+    function changeCarouselSlide(carouselId, delta) {
+      goToCarouselSlide(carouselId, carouselState[carouselId] + delta);
+    }
+
+    /**
+     * Opens and closes the full-size poster lightbox modal.
+     */
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-image');
+      const cap = document.getElementById('lightbox-caption');
+      if (!modal || !img || !cap) return;
+
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-image');
+      if (!modal || !img) return;
+
+      modal.classList.add('hidden');
+      img.src = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    // Keep only one video playing at a time
+    document.querySelectorAll('.portfolio-video').forEach((video) => {
+      video.addEventListener('play', () => {
+        document.querySelectorAll('.portfolio-video').forEach((other) => {
+          if (other !== video) other.pause();
+        });
+      });
+    });
+
+    /**
+     * Copies the email address to the clipboard and displays brief inline feedback.
+     */
+    async function copyEmail() {
+      const emailEl = document.getElementById('email-address');
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (!emailEl || !copyBtn) return;
+
+      const emailText = emailEl.textContent.trim();
+
+      const showCopied = () => {
+        copyBtn.textContent = 'Copied';
+        copyBtn.classList.add('text-[#1e5aa8]', 'border-[#3b82c4]', 'bg-[#eef5fc]');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+          copyBtn.classList.remove('text-[#1e5aa8]', 'border-[#3b82c4]', 'bg-[#eef5fc]');
+        }, 2000);
+      };
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailText);
+          showCopied();
+          return;
+        }
+      } catch (_) {
+        // Fall through to legacy textarea copy
+      }
+
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = emailText;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showCopied();
+      } catch (err) {
+        console.error('Unable to copy email:', err);
+      }
+    }
+  </script>
+</body>
+</html>
