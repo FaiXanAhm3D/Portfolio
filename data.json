@@ -1,0 +1,461 @@
+{
+  "academics": {
+    "degree": "B.Tech in Computer Science and Business Systems (CSBS)",
+    "institution": "Heritage Institute of Technology, Kolkata",
+    "metrics": [
+      "YGPA: 7.52",
+      "Class XII (12th): 82%",
+      "Class X (10th): 91%"
+    ]
+  },
+  "contact": {
+    "email": "faizanahmed24072000@gmail.com",
+    "socials": [
+      {
+        "id": "github",
+        "label": "GitHub",
+        "url": "https://github.com/FaiXanAhm3D"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/faizan-ahmed-5411872b5/"
+      },
+      {
+        "id": "behance",
+        "label": "Behance",
+        "url": "https://www.behance.net/faizanahmed215/"
+      },
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/introvert_faizan/"
+      }
+    ]
+  },
+  "designExperience": "Working currently in the design team in HULT PRIZE HITK, PREVIOUSLY WORKED AS VIDEO EDITOR AND GRAPHICS DESIGNER FOR ANONYMOUS LEGION.",
+  "achievements": {
+    "home": [
+      {
+        "id": "home-hitk-poster",
+        "title": "1st Place",
+        "description": "HITK Poster Competition",
+        "category": "award",
+        "visible": true
+      },
+      {
+        "id": "home-thc-poster",
+        "title": "2nd Place",
+        "description": "THC Poster Competition",
+        "category": "award",
+        "visible": true
+      },
+      {
+        "id": "home-hult-prize",
+        "title": "Design Team Member",
+        "description": "HULT Prize HITK",
+        "category": "involvement",
+        "visible": true
+      },
+      {
+        "id": "home-pytorch-kolkata",
+        "title": "Design Contributor",
+        "description": "PyTorch Community Kolkata",
+        "category": "involvement",
+        "visible": true
+      },
+      {
+        "id": "home-anonymous-legion",
+        "title": "Video Editor & Graphics Designer",
+        "description": "Previously at Anonymous Legion",
+        "category": "involvement",
+        "visible": true
+      },
+      {
+        "id": "home-campus-leadership",
+        "title": "Campus Leadership",
+        "description": "Applied for roles including AWS Student Builder Founding Core Design Lead",
+        "category": "involvement",
+        "visible": false
+      }
+    ],
+    "design": [
+      {
+        "id": "design-hitk-poster",
+        "title": "1st Place",
+        "description": "HITK Poster Competition",
+        "category": "award",
+        "visible": true
+      },
+      {
+        "id": "design-thc-poster",
+        "title": "2nd Place",
+        "description": "THC Poster Competition",
+        "category": "award",
+        "visible": true
+      },
+      {
+        "id": "design-experience-years",
+        "title": "6–7 Years of Experience",
+        "description": "Graphic design, video editing, and videography",
+        "category": "experience",
+        "visible": true
+      },
+      {
+        "id": "design-pytorch-kolkata",
+        "title": "PyTorch Community Kolkata",
+        "description": "Design team contributor",
+        "category": "involvement",
+        "visible": true
+      },
+      {
+        "id": "design-tools",
+        "title": "Tools",
+        "description": "Canva, Premiere Pro, Figma, and After Effects",
+        "category": "tools",
+        "visible": true
+      }
+    ]
+  },
+  "techProjects": [
+    {
+      "id": "apa",
+      "title": "APA (Artificial Personal Assistant)",
+      "category": "AI Engineering",
+      "type": "project",
+      "description": "Local, privacy-focused AI assistant that reads, summarizes, and prioritizes email semantically without relying on hard-coded keywords, evolving toward personal context, open-loop visibility, and task/idea management.",
+      "tags": [
+        "Python",
+        "Groq",
+        "qwen/qwen3-32b",
+        "Local AI"
+      ],
+      "image": null,
+      "status": null,
+      "link": null
+    },
+    {
+      "id": "marine-debris-detection",
+      "title": "Marine Debris Detection",
+      "category": "Computer Vision",
+      "type": "project",
+      "description": "YOLO object detection training and validation on seabed imagery to identify and geotag underwater hazards such as derelict crab pots, developed as an SIH hackathon project.",
+      "tags": [
+        "YOLO",
+        "Computer Vision",
+        "Python"
+      ],
+      "image": null,
+      "status": null,
+      "link": null
+    },
+    {
+      "id": "campustrace",
+      "title": "CampusTrace",
+      "category": "Backend",
+      "type": "project",
+      "description": "Responsible for Python backend development, client-server request handling, and understanding repository architecture.",
+      "tags": [
+        "Python",
+        "Backend",
+        "Client-Server"
+      ],
+      "image": null,
+      "status": null,
+      "link": null
+    },
+    {
+      "id": "lost-and-found-web-portal",
+      "title": "Lost & Found Web Portal",
+      "category": "Web Development",
+      "type": "project",
+      "description": "Web application built to report, track, and match lost and found items with relational database storage.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "Python",
+        "MySQL"
+      ],
+      "image": null,
+      "status": null,
+      "link": null
+    }
+  ],
+  "designItems": [
+    {
+      "id": "the-hindustan-times",
+      "title": "The Hindustan Times",
+      "lightboxCaption": "The Hindustan Times — Editorial Poster",
+      "category": "posters",
+      "type": "poster",
+      "description": "Vintage broadsheet editorial poster titled “India’s Awakening: Struggle, Change, and Consciousness.”",
+      "tags": [
+        "Editorial"
+      ],
+      "image": "assets/posters/web/the-hindustan-times.webp",
+      "alt": "The Hindustan Times vintage newspaper editorial poster",
+      "ariaLabel": "Enlarge The Hindustan Times editorial poster",
+      "link": null
+    },
+    {
+      "id": "apple-x-lego",
+      "title": "Apple × Lego — iPad Block",
+      "lightboxCaption": "Apple × Lego — iPad Block",
+      "category": "posters",
+      "type": "poster",
+      "description": "Concept brand collaboration poster: “Build in blocks, Think in pixels.”",
+      "tags": [
+        "Brand Mashup"
+      ],
+      "image": "assets/posters/web/apple-x-lego.webp",
+      "alt": "Apple x Lego iPad Block concept poster",
+      "ariaLabel": "Enlarge Apple x Lego poster",
+      "link": null
+    },
+    {
+      "id": "where-is-my-train-x-doraemon",
+      "title": "Where Is My Train × Doraemon",
+      "lightboxCaption": "Where Is My Train × Doraemon",
+      "category": "posters",
+      "type": "poster",
+      "description": "Playful promotional mashup poster showcasing live train tracking and Howrah route visuals.",
+      "tags": [
+        "Brand Mashup"
+      ],
+      "image": "assets/posters/web/where-is-my-train-x-doraemon.webp",
+      "alt": "Where Is My Train x Doraemon promotional poster",
+      "ariaLabel": "Enlarge Where Is My Train x Doraemon poster",
+      "link": null
+    },
+    {
+      "id": "bijoya-post",
+      "title": "Shubho Bijoya Post",
+      "lightboxCaption": "Shubho Bijoya Post — Hult Prize HITK",
+      "category": "posters",
+      "type": "poster",
+      "description": "Festive Durga Puja & Bijoya social media greeting created for Hult Prize HITK.",
+      "tags": [
+        "Hult Prize HITK"
+      ],
+      "image": "assets/posters/web/bijoya-post.webp",
+      "alt": "Shubho Bijoya festive post for Hult Prize HITK",
+      "ariaLabel": "Enlarge Shubho Bijoya post",
+      "link": null
+    },
+    {
+      "id": "christmas-post",
+      "title": "Merry Christmas Post",
+      "lightboxCaption": "Merry Christmas Post — Hult Prize HITK",
+      "category": "posters",
+      "type": "poster",
+      "description": "Holiday greeting post designed for Hult Prize HITK social channels.",
+      "tags": [
+        "Hult Prize HITK"
+      ],
+      "image": "assets/posters/web/christmas-post.webp",
+      "alt": "Merry Christmas social post for Hult Prize HITK",
+      "ariaLabel": "Enlarge Merry Christmas post",
+      "link": null
+    },
+    {
+      "id": "christmas-instagram-story",
+      "title": "Christmas Instagram Story",
+      "lightboxCaption": "Christmas Instagram Story — Hult Prize HITK",
+      "category": "posters",
+      "type": "poster",
+      "description": "Vertical 9:16 holiday story graphic crafted for Hult Prize HITK.",
+      "tags": [
+        "Hult Prize HITK",
+        "9:16 Story"
+      ],
+      "image": "assets/posters/web/christmas-instagram-story.webp",
+      "alt": "Christmas vertical Instagram story for Hult Prize HITK",
+      "ariaLabel": "Enlarge Christmas Instagram story",
+      "link": null
+    },
+    {
+      "id": "id-card",
+      "title": "Design Team ID Card",
+      "lightboxCaption": "Design Team ID Card — Hult Prize HITK",
+      "category": "posters",
+      "type": "poster",
+      "description": "Front and back ID badge and lanyard mockup designed for Hult Prize HITK members.",
+      "tags": [
+        "Hult Prize HITK",
+        "Identity"
+      ],
+      "image": "assets/posters/web/id-card.webp",
+      "alt": "Hult Prize HITK Design Team ID card front and back mockup",
+      "ariaLabel": "Enlarge Design Team ID card mockup",
+      "link": null
+    },
+    {
+      "id": "id-card-2",
+      "title": "Campus Director ID Template",
+      "lightboxCaption": "Deputy Campus Director ID Card — Hult Prize HITK",
+      "category": "posters",
+      "type": "poster",
+      "description": "Reusable Deputy Campus Director badge and QR-code back template for Hult Prize HITK.",
+      "tags": [
+        "Hult Prize HITK",
+        "Identity"
+      ],
+      "image": "assets/posters/web/id-card-2.webp",
+      "alt": "Hult Prize HITK Deputy Campus Director ID card template",
+      "ariaLabel": "Enlarge Deputy Campus Director ID card template",
+      "link": null
+    },
+    {
+      "id": "t-shirt-design",
+      "title": "Official Polo Jersey Design",
+      "lightboxCaption": "Official Polo Jersey Design — Hult Prize HITK",
+      "category": "posters",
+      "type": "poster",
+      "description": "Front and back black team polo jersey mockup designed for Hult Prize HITK.",
+      "tags": [
+        "Hult Prize HITK",
+        "Merch"
+      ],
+      "image": "assets/posters/web/t-shirt-design.webp",
+      "alt": "Hult Prize HITK black polo jersey front and back mockup",
+      "ariaLabel": "Enlarge Polo Jersey design mockup",
+      "link": null
+    },
+    {
+      "id": "raksha-bandhan",
+      "title": "Raksha Bandhan Post",
+      "lightboxCaption": "Raksha Bandhan Post — Anonymous Legion",
+      "category": "posters",
+      "type": "poster",
+      "description": "Illustrated festive greeting graphic created for Anonymous Legion.",
+      "tags": [
+        "Anonymous Legion"
+      ],
+      "image": "assets/posters/web/raksha-bandhan.webp",
+      "alt": "Happy Raksha Bandhan poster for Anonymous Legion",
+      "ariaLabel": "Enlarge Raksha Bandhan poster",
+      "link": null
+    },
+    {
+      "id": "world-environment-day",
+      "title": "World Environment Day",
+      "lightboxCaption": "World Environment Day Poster — Anonymous Legion",
+      "category": "posters",
+      "type": "poster",
+      "description": "June 5th conservation and cleanliness awareness poster for Anonymous Legion.",
+      "tags": [
+        "Anonymous Legion"
+      ],
+      "image": "assets/posters/web/world-environment-day.webp",
+      "alt": "World Environment Day June 5th awareness poster for Anonymous Legion",
+      "ariaLabel": "Enlarge World Environment Day poster",
+      "link": null
+    },
+    {
+      "id": "free-business-tools",
+      "title": "Free Business Tools",
+      "category": "videos",
+      "type": "video",
+      "duration": "00:38",
+      "description": "Fast-paced reel highlighting free tools to start and run a business.",
+      "tags": [
+        "Anonymous Legion"
+      ],
+      "image": "assets/videos/thumbs/free-business-tools.jpg",
+      "video": "assets/videos/free-business-tools.mp4",
+      "link": null
+    },
+    {
+      "id": "free-portfolio-website",
+      "title": "Free Portfolio Website",
+      "category": "videos",
+      "type": "video",
+      "duration": "00:49",
+      "description": "Walkthrough reel showing how to build a portfolio website for free.",
+      "tags": [
+        "Anonymous Legion"
+      ],
+      "image": "assets/videos/thumbs/how-to-create-free-portfolio-website.jpg",
+      "video": "assets/videos/how-to-create-free-portfolio-website.mp4",
+      "link": null
+    },
+    {
+      "id": "refine-instagram-page",
+      "title": "Refine Instagram Page",
+      "category": "videos",
+      "type": "video",
+      "duration": "00:25",
+      "description": "Short-form motion edit breaking down what holds back Instagram reach.",
+      "tags": [
+        "Anonymous Legion"
+      ],
+      "image": "assets/videos/thumbs/refine-your-instagram-page.jpg",
+      "video": "assets/videos/refine-your-instagram-page.mp4",
+      "link": null
+    },
+    {
+      "id": "linkedin-profile-photo",
+      "title": "LinkedIn Profile Photo",
+      "category": "videos",
+      "type": "video",
+      "duration": "00:21",
+      "description": "Quick tutorial edit on creating a professional LinkedIn headshot.",
+      "tags": [
+        "Anonymous Legion"
+      ],
+      "image": "assets/videos/thumbs/get-a-professional-picture-for-linkedin.jpg",
+      "video": "assets/videos/get-a-professional-picture-for-linkedin.mp4",
+      "link": null
+    },
+    {
+      "id": "figma",
+      "title": "Figma Resources Carousel",
+      "category": "carousels",
+      "type": "carousel",
+      "description": "7-slide 4:5 social media carousel created for Anonymous Legion, curating practical Figma component libraries and UI kits with consistent glass-style framing and slide navigation cues.",
+      "tags": [
+        "Anonymous Legion",
+        "4:5 Carousel"
+      ],
+      "image": "assets/carousels/figma-carousel/slide-01.png",
+      "link": null,
+      "slides": [
+        {
+          "image": "assets/carousels/figma-carousel/slide-01.png",
+          "label": "Cover — Figma Resources",
+          "alt": "Figma Resources Carousel — Slide 1: Cover"
+        },
+        {
+          "image": "assets/carousels/figma-carousel/slide-02.png",
+          "label": "madeinfigma",
+          "alt": "Figma Resources Carousel — Slide 2: madeinfigma"
+        },
+        {
+          "image": "assets/carousels/figma-carousel/slide-03.png",
+          "label": "segmentui",
+          "alt": "Figma Resources Carousel — Slide 3: segmentui"
+        },
+        {
+          "image": "assets/carousels/figma-carousel/slide-04.png",
+          "label": "componentful",
+          "alt": "Figma Resources Carousel — Slide 4: componentful"
+        },
+        {
+          "image": "assets/carousels/figma-carousel/slide-05.png",
+          "label": "figcomponents",
+          "alt": "Figma Resources Carousel — Slide 5: figcomponents"
+        },
+        {
+          "image": "assets/carousels/figma-carousel/slide-06.png",
+          "label": "untitledui",
+          "alt": "Figma Resources Carousel — Slide 6: untitledui"
+        },
+        {
+          "image": "assets/carousels/figma-carousel/slide-07.png",
+          "label": "Closing Call-to-Action",
+          "alt": "Figma Resources Carousel — Slide 7: Closing CTA"
+        }
+      ]
+    }
+  ]
+}
