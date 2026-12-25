@@ -274,19 +274,20 @@
       "link": null
     },
     {
-      "id": "id-card",
-      "title": "Design Team ID Card",
-      "lightboxCaption": "Design Team ID Card — Hult Prize HITK",
+      "id": "id-card-design",
+      "title": "ID CARD Design",
+      "lightboxCaption": "ID CARD - HULT PRIZE HITK",
       "category": "posters",
       "type": "poster",
-      "description": "Front and back ID badge and lanyard mockup designed for Hult Prize HITK members.",
+      "description": "Front and Back Design for ID Card, Made in Figma. (AI GENERATED MOCKUP)",
       "tags": [
         "Hult Prize HITK",
-        "Identity"
+        "ID CARD",
+        "Figma"
       ],
-      "image": "assets/posters/web/id-card.webp",
+      "image": "assets/posters/web/id-card-design.webp",
       "alt": "Hult Prize HITK Design Team ID card front and back mockup",
-      "ariaLabel": "Enlarge Design Team ID card mockup",
+      "ariaLabel": "Enlarge ID CARD Design",
       "link": null
     },
     {
