@@ -10,8 +10,21 @@ All portfolio content is stored in [`data.json`](data.json) and rendered dynamic
 | --- | --- |
 | `data.json` | Single source of truth for Academics, Contact, Design Experience, Achievements, Tech Projects, and Design Showcase items. |
 | `index.html` | Page shell, navigation, Tailwind styling, static hero/intro/footer text, and empty containers hydrated on load. |
-| `script.js` | Fetches `data.json` and renders every section, plus handles view switching, filters, carousels, lightbox, and email copy. |
+| `script.js` | Fetches `/data.json`, handles client-side dynamic routing (History API), renders every section, and manages filters, carousels, lightbox, and email copy. |
+| `vercel.json` | Rewrites extensionless routes (`/tech`, `/design`, `/design/posters`, etc.) to `/index.html` on Vercel while leaving static assets untouched. |
 | `assets/` | Local images, video thumbnails, MP4 reels, and carousel slides referenced by relative paths in `data.json`. |
+
+## Routes
+
+| Route | View |
+| --- | --- |
+| `/` | Home |
+| `/#contact` | Home (scrolled to Contact) |
+| `/tech` | Tech projects |
+| `/design` | Design showcase (All) |
+| `/design/posters` | Design showcase (Posters) |
+| `/design/videos` | Design showcase (Videos) |
+| `/design/carousels` | Design showcase (Carousels) |
 
 ---
 
@@ -153,14 +166,16 @@ All design work lives inside the `designItems` array. The `type` field controls 
 
 ## Preview Locally Before Pushing
 
-Because browsers block `fetch('data.json')` on `file://` URLs, serve the folder over a local HTTP server instead of double-clicking `index.html`:
+Because this site fetches `/data.json` and uses client-side History API routing (`/tech`, `/design`, `/design/posters`, etc.), serve the folder with an SPA-aware local HTTP server so direct refreshes on `/tech` or `/design` resolve to `index.html`:
 
 ```bash
-python -m http.server 8000
+npx serve -s .
 ```
 
-Then open `http://localhost:8000` in your browser, check the Home, Tech, and Design views (plus filters, lightbox, and carousels), and verify there are no console errors.
+*(Plain `python -m http.server 8000` works on `/`, but will return 404 if you refresh directly on `/tech` or `/design`.)*
+
+Then open the local URL printed in the terminal, check Home (`/`), Tech (`/tech`), Design (`/design`, `/design/posters`, `/design/videos`, `/design/carousels`), browser Back/Forward, filters, lightbox, and carousels, and verify there are no console errors.
 
 ## Deploy
 
-The site remains 100% static with zero build steps. Commit and push to GitHub when ready, and Vercel will deploy `index.html`, `script.js`, `data.json`, and `assets/` automatically.
+The site remains 100% static with zero build steps. Commit and push to GitHub when ready, and Vercel will serve `index.html`, `script.js`, `data.json`, `vercel.json`, and `assets/` automatically.

@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Faizan Ahmed — Portfolio</title>
 
+  <!-- Set initial view attribute before first paint to prevent flash on direct /tech or /design loads -->
+  <script>
+    (function () {
+      var p = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (p === '/tech') {
+        document.documentElement.setAttribute('data-route-init', 'tech');
+      } else if (p === '/design' || p.indexOf('/design/') === 0) {
+        document.documentElement.setAttribute('data-route-init', 'design');
+      }
+    })();
+  </script>
+
   <!-- Google Fonts: Inter & JetBrains Mono for subtle meta/tech tags -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,6 +65,17 @@
       display: block;
       opacity: 1;
     }
+    /* Prevent flash of home view before script.js takes over routing */
+    html[data-route-init="tech"] #view-home,
+    html[data-route-init="design"] #view-home {
+      display: none;
+      opacity: 0;
+    }
+    html[data-route-init="tech"] #view-tech,
+    html[data-route-init="design"] #view-design {
+      display: block;
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="bg-[#f8fbff] text-[#0f2540] font-sans antialiased selection:bg-[#d6e4f5] selection:text-[#0f2540] min-h-screen flex flex-col">
@@ -64,54 +87,55 @@
   <header class="sticky top-0 z-40 bg-[#ffffff]/90 backdrop-blur-sm border-b border-[#d6e4f5]">
     <nav class="max-w-4xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
       <!-- Brand / Name -->
-      <button
-        type="button"
-        onclick="navigateTo('home')"
+      <a
+        href="/"
+        data-route-link
         class="text-base font-semibold tracking-tight text-[#0f2540] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-md px-1 py-0.5"
       >
         Faizan Ahmed
-      </button>
+      </a>
 
       <!-- Navigation Links -->
       <ul class="flex items-center space-x-5 sm:space-x-7 text-sm">
         <li>
-          <button
-            type="button"
+          <a
+            href="/"
             data-nav="home"
-            onclick="navigateTo('home')"
+            data-route-link
+            aria-current="page"
             class="nav-link py-1 text-[#0f2540] font-medium border-b border-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
           >
             Home
-          </button>
+          </a>
         </li>
         <li>
-          <button
-            type="button"
+          <a
+            href="/tech"
             data-nav="tech"
-            onclick="navigateTo('tech')"
+            data-route-link
             class="nav-link py-1 text-[#4a627d] hover:text-[#0f2540] border-b border-transparent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
           >
             Tech
-          </button>
+          </a>
         </li>
         <li>
-          <button
-            type="button"
+          <a
+            href="/design"
             data-nav="design"
-            onclick="navigateTo('design')"
+            data-route-link
             class="nav-link py-1 text-[#4a627d] hover:text-[#0f2540] border-b border-transparent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
           >
             Design
-          </button>
+          </a>
         </li>
         <li>
-          <button
-            type="button"
-            onclick="scrollToContact()"
+          <a
+            href="/#contact"
+            data-route-link
             class="py-1 text-[#4a627d] hover:text-[#0f2540] border-b border-transparent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
           >
             Contact
-          </button>
+          </a>
         </li>
       </ul>
     </nav>
@@ -119,13 +143,13 @@
 
   <!-- =====================================================================
        MAIN CONTENT CONTAINER
-       Three dedicated views: HOME, TECH, and DESIGN.
-       Dynamic sections are populated from data.json via script.js.
+       Three dedicated dynamic routes: /, /tech, and /design (/:category).
+       Dynamic sections are populated from /data.json via /script.js.
        ===================================================================== -->
   <main class="flex-grow max-w-4xl w-full mx-auto px-6 sm:px-8 py-14 sm:py-20">
 
     <!-- ===================================================================
-         VIEW 1: HOME PAGE
+         VIEW 1: HOME PAGE (/)
          =================================================================== -->
     <div id="view-home" class="view-section view-visible space-y-16 sm:space-y-20">
 
@@ -150,9 +174,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           <!-- Card 1: TECH -->
-          <button
-            type="button"
-            onclick="navigateTo('tech')"
+          <a
+            href="/tech"
+            data-route-link
             class="group text-left flex flex-col justify-between p-8 rounded-xl bg-[#eef5fc]/80 hover:bg-[#eef5fc] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
           >
             <div>
@@ -179,12 +203,12 @@
                 View Tech Projects &rarr;
               </span>
             </div>
-          </button>
+          </a>
 
           <!-- Card 2: DESIGN -->
-          <button
-            type="button"
-            onclick="navigateTo('design')"
+          <a
+            href="/design"
+            data-route-link
             class="group text-left flex flex-col justify-between p-8 rounded-xl bg-[#eef5fc]/80 hover:bg-[#eef5fc] border border-[#d6e4f5] hover:border-[#3b82c4] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
           >
             <div>
@@ -211,7 +235,7 @@
                 View Design Work &rarr;
               </span>
             </div>
-          </button>
+          </a>
 
         </div>
       </section>
@@ -274,20 +298,20 @@
     </div>
 
     <!-- ===================================================================
-         VIEW 2: TECH PAGE
+         VIEW 2: TECH PAGE (/tech)
          =================================================================== -->
     <div id="view-tech" class="view-section view-hidden space-y-12">
 
       <!-- Back Navigation & Page Header -->
       <div class="space-y-6">
-        <button
-          type="button"
-          onclick="navigateTo('home')"
+        <a
+          href="/"
+          data-route-link
           class="inline-flex items-center gap-1.5 text-sm text-[#4a627d] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
         >
           <span aria-hidden="true">&larr;</span>
           <span>Back to Home</span>
-        </button>
+        </a>
 
         <div class="max-w-2xl">
           <h1 class="text-3xl font-semibold tracking-tight text-[#0f2540]">
@@ -305,20 +329,20 @@
     </div>
 
     <!-- ===================================================================
-         VIEW 3: DESIGN PAGE
+         VIEW 3: DESIGN PAGE (/design, /design/posters, /design/videos, /design/carousels)
          =================================================================== -->
     <div id="view-design" class="view-section view-hidden space-y-12">
 
       <!-- Back Navigation & Page Header -->
       <div class="space-y-6">
-        <button
-          type="button"
-          onclick="navigateTo('home')"
+        <a
+          href="/"
+          data-route-link
           class="inline-flex items-center gap-1.5 text-sm text-[#4a627d] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm"
         >
           <span aria-hidden="true">&larr;</span>
           <span>Back to Home</span>
-        </button>
+        </a>
 
         <div>
           <h1 class="text-3xl font-semibold tracking-tight text-[#0f2540]">
@@ -350,40 +374,41 @@
             Selected Work
           </h2>
 
-          <!-- Subtle Filter Pills -->
+          <!-- Subtle Filter Pills (shareable routes) -->
           <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter design work">
-            <button
-              type="button"
+            <a
+              href="/design"
               data-filter="all"
-              onclick="filterDesignWork('all')"
+              data-route-link
+              aria-current="page"
               class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#1e5aa8] text-[#ffffff] border border-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
             >
               All
-            </button>
-            <button
-              type="button"
+            </a>
+            <a
+              href="/design/posters"
               data-filter="posters"
-              onclick="filterDesignWork('posters')"
+              data-route-link
               class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#f2f7fd] text-[#4a627d] border border-[#d6e4f5] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
             >
               Posters
-            </button>
-            <button
-              type="button"
+            </a>
+            <a
+              href="/design/videos"
               data-filter="videos"
-              onclick="filterDesignWork('videos')"
+              data-route-link
               class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#f2f7fd] text-[#4a627d] border border-[#d6e4f5] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
             >
               Videos
-            </button>
-            <button
-              type="button"
+            </a>
+            <a
+              href="/design/carousels"
               data-filter="carousels"
-              onclick="filterDesignWork('carousels')"
+              data-route-link
               class="design-filter-btn font-mono text-xs px-3 py-1.5 rounded-full bg-[#f2f7fd] text-[#4a627d] border border-[#d6e4f5] hover:border-[#3b82c4] hover:text-[#1e5aa8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8]"
             >
               Carousels
-            </button>
+            </a>
           </div>
         </div>
 
@@ -464,6 +489,6 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="/script.js" defer></script>
 </body>
 </html>

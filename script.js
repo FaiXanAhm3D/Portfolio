@@ -1,10 +1,19 @@
 /* =====================================================================
    APPLICATION SCRIPT
-   Fetches portfolio data from data.json and handles view switching,
-   design filters, interactive carousels, lightbox modal, and email copy.
+   Fetches portfolio data from /data.json and handles client-side dynamic
+   routing (History API), design filters, carousels, lightbox, and copy.
    ===================================================================== */
 
 let currentView = 'home';
+let activeDesignFilter = 'all';
+let dataLoaded = false;
+
+const DESIGN_CATEGORIES = ['all', 'posters', 'videos', 'carousels'];
+const DESIGN_LABELS = {
+  posters: 'Posters',
+  videos: 'Videos',
+  carousels: 'Carousels',
+};
 
 /**
  * Tracks active slide index for each carousel keyed by carousel id.
@@ -48,7 +57,9 @@ function el(tag, className, text) {
 }
 
 /**
- * Allows only relative asset paths, http(s), or mailto links.
+ * Allows only relative asset paths, root-absolute paths, http(s), or mailto links.
+ * Relative paths (e.g. assets/...) are resolved against root so nested routes like
+ * /design/posters always load assets cleanly.
  */
 function sanitizeUrl(rawUrl) {
   if (typeof rawUrl !== 'string') return '';
@@ -56,7 +67,8 @@ function sanitizeUrl(rawUrl) {
   if (!trimmed) return '';
   if (/^(https?:|mailto:)/i.test(trimmed)) return trimmed;
   if (!/^[a-z][a-z0-9+.-]*:/i.test(trimmed) && !trimmed.startsWith('//')) {
-    return trimmed;
+    if (trimmed.startsWith('/')) return trimmed;
+    return `/${trimmed.replace(/^\.\//, '')}`;
   }
   return '';
 }
@@ -523,36 +535,30 @@ function renderDesignItems(items) {
   if (videosGrid) videosGrid.textContent = '';
   if (carouselsGrid) carouselsGrid.textContent = '';
 
-  const counts = { posters: 0, videos: 0, carousels: 0 };
-
   items.forEach((item) => {
     if (!item || !item.type) return;
 
     if (item.type === 'poster' && postersGrid) {
       postersGrid.appendChild(createPosterCard(item));
-      counts.posters += 1;
     } else if (item.type === 'video' && videosGrid) {
       videosGrid.appendChild(createVideoCard(item));
-      counts.videos += 1;
     } else if (item.type === 'carousel' && carouselsGrid) {
       appendCarouselEntry(carouselsGrid, item);
-      counts.carousels += 1;
-    }
-  });
-
-  ['posters', 'videos', 'carousels'].forEach((groupName) => {
-    const groupEl = document.getElementById(`design-group-${groupName}`);
-    if (groupEl && counts[groupName] === 0) {
-      groupEl.classList.add('hidden');
     }
   });
 }
 
 /**
- * Shows a subtle inline fallback message if data.json cannot be fetched.
+ * Shows a subtle inline fallback message if /data.json cannot be fetched.
  */
 function renderLoadError() {
-  const noticeTargets = ['tech-projects-grid', 'posters-grid', 'home-achievements-list'];
+  const noticeTargets = [
+    'tech-projects-grid',
+    'posters-grid',
+    'videos-grid',
+    'carousels-grid',
+    'home-achievements-list',
+  ];
   noticeTargets.forEach((id) => {
     const container = document.getElementById(id);
     if (!container) return;
@@ -567,103 +573,78 @@ function renderLoadError() {
 }
 
 /**
- * Loads data.json and hydrates all dynamic sections.
+ * Parses a URL pathname + hash into a normalized route object.
  */
-async function loadPortfolioData() {
-  try {
-    const response = await fetch('data.json');
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status} while loading data.json`);
-    }
-    const data = await response.json();
+function parseRoute(pathname, hash = '') {
+  const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/';
 
-    renderAcademics(data.academics);
-    renderAchievementsList('home-achievements-list', data.achievements?.home);
-    renderContact(data.contact);
-    renderTechProjects(data.techProjects);
-
-    const expEl = document.getElementById('design-experience-text');
-    if (expEl && typeof data.designExperience === 'string') {
-      expEl.textContent = data.designExperience;
-    }
-
-    renderAchievementsList('design-achievements-list', data.achievements?.design);
-    renderDesignItems(data.designItems);
-  } catch (err) {
-    console.error('Failed to load data.json:', err);
-    renderLoadError();
+  if (cleanPath === '/') {
+    return {
+      view: 'home',
+      filter: 'all',
+      path: '/',
+      scrollTo: hash === '#contact' ? 'contact' : null,
+      title: 'Faizan Ahmed \u2014 Portfolio',
+      valid: true,
+    };
   }
+
+  if (cleanPath === '/tech') {
+    return {
+      view: 'tech',
+      filter: 'all',
+      path: '/tech',
+      scrollTo: null,
+      title: 'Tech \u2014 Faizan Ahmed',
+      valid: true,
+    };
+  }
+
+  if (cleanPath === '/design') {
+    return {
+      view: 'design',
+      filter: 'all',
+      path: '/design',
+      scrollTo: null,
+      title: 'Design \u2014 Faizan Ahmed',
+      valid: true,
+    };
+  }
+
+  if (cleanPath.startsWith('/design/')) {
+    const segment = cleanPath.slice('/design/'.length).toLowerCase();
+    if (segment in DESIGN_LABELS) {
+      return {
+        view: 'design',
+        filter: segment,
+        path: `/design/${segment}`,
+        scrollTo: null,
+        title: `Design \u00b7 ${DESIGN_LABELS[segment]} \u2014 Faizan Ahmed`,
+        valid: true,
+      };
+    }
+  }
+
+  return {
+    view: 'home',
+    filter: 'all',
+    path: '/',
+    scrollTo: null,
+    title: 'Faizan Ahmed \u2014 Portfolio',
+    valid: false,
+  };
 }
 
 /**
- * Switches cleanly between 'home', 'tech', and 'design' views
- * and scrolls to the top of the page.
- * @param {'home' | 'tech' | 'design'} viewName
+ * Updates visibility and pill styling for the Design category filter.
  */
-function navigateTo(viewName) {
-  currentView = viewName;
-  const views = ['home', 'tech', 'design'];
-
-  // Pause any playing video when leaving the design view
-  if (viewName !== 'design') {
-    document.querySelectorAll('.portfolio-video').forEach((v) => v.pause());
-  }
-
-  views.forEach((name) => {
-    const elNode = document.getElementById(`view-${name}`);
-    if (!elNode) return;
-
-    if (name === viewName) {
-      elNode.classList.remove('view-hidden');
-      elNode.classList.add('view-visible');
-    } else {
-      elNode.classList.remove('view-visible');
-      elNode.classList.add('view-hidden');
-    }
-  });
-
-  // Update active navigation link styling
-  const navButtons = document.querySelectorAll('.nav-link');
-  navButtons.forEach((btn) => {
-    const isTarget = btn.getAttribute('data-nav') === viewName;
-    if (isTarget) {
-      btn.classList.add('text-[#0f2540]', 'font-medium', 'border-[#1e5aa8]');
-      btn.classList.remove('text-[#4a627d]', 'border-transparent');
-    } else {
-      btn.classList.remove('text-[#0f2540]', 'font-medium', 'border-[#1e5aa8]');
-      btn.classList.add('text-[#4a627d]', 'border-transparent');
-    }
-  });
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/**
- * Switches to Home view if needed and smoothly scrolls to the Contact section.
- */
-function scrollToContact() {
-  if (currentView !== 'home') {
-    navigateTo('home');
-  }
-  setTimeout(() => {
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, 60);
-}
-
-/**
- * Filters the Selected Work subsections on the Design page.
- * @param {'all' | 'posters' | 'videos' | 'carousels'} category
- */
-function filterDesignWork(category) {
+function applyDesignFilterUI(category) {
   const groups = ['posters', 'videos', 'carousels'];
   groups.forEach((groupName) => {
     const groupEl = document.getElementById(`design-group-${groupName}`);
     if (!groupEl) return;
     const gridEl = document.getElementById(`${groupName}-grid`);
-    const hasItems = gridEl ? gridEl.children.length > 0 : true;
+    const hasItems = dataLoaded && gridEl ? gridEl.children.length > 0 : true;
 
     if ((category === 'all' || category === groupName) && hasItems) {
       groupEl.classList.remove('hidden');
@@ -681,12 +662,198 @@ function filterDesignWork(category) {
     if (isActive) {
       btn.classList.add('bg-[#1e5aa8]', 'text-[#ffffff]', 'border-[#1e5aa8]');
       btn.classList.remove('bg-[#f2f7fd]', 'text-[#4a627d]', 'border-[#d6e4f5]');
+      btn.setAttribute('aria-current', 'page');
     } else {
       btn.classList.remove('bg-[#1e5aa8]', 'text-[#ffffff]', 'border-[#1e5aa8]');
       btn.classList.add('bg-[#f2f7fd]', 'text-[#4a627d]', 'border-[#d6e4f5]');
+      btn.removeAttribute('aria-current');
     }
   });
 }
+
+/**
+ * Applies a route to the DOM, document title, and optionally browser history.
+ */
+function applyRoute(pathname, hash = '', options = {}) {
+  const { push = false, replace = false, scroll = true } = options;
+  const route = parseRoute(pathname, hash);
+  const targetUrl = route.scrollTo === 'contact' ? '/#contact' : route.path;
+  const currentUrl = `${window.location.pathname}${window.location.hash}`;
+
+  // Canonicalize unknown paths or trailing slashes cleanly without breaking back history
+  if (!route.valid) {
+    window.history.replaceState(null, '', '/');
+  } else if (push && currentUrl !== targetUrl) {
+    window.history.pushState(null, '', targetUrl);
+  } else if (replace && currentUrl !== targetUrl) {
+    window.history.replaceState(null, '', targetUrl);
+  }
+
+  document.title = route.title;
+  currentView = route.view;
+
+  // Pause any playing video when leaving the design view
+  if (route.view !== 'design') {
+    document.querySelectorAll('.portfolio-video').forEach((v) => v.pause());
+  }
+
+  // Close lightbox when changing route
+  closeLightbox();
+
+  const views = ['home', 'tech', 'design'];
+  views.forEach((name) => {
+    const elNode = document.getElementById(`view-${name}`);
+    if (!elNode) return;
+
+    if (name === route.view) {
+      elNode.classList.remove('view-hidden');
+      elNode.classList.add('view-visible');
+    } else {
+      elNode.classList.remove('view-visible');
+      elNode.classList.add('view-hidden');
+    }
+  });
+
+  // Remove initial pre-paint route guard now that JS classes are synced
+  document.documentElement.removeAttribute('data-route-init');
+
+  // Update active navigation link styling & aria-current
+  const navButtons = document.querySelectorAll('.nav-link');
+  navButtons.forEach((btn) => {
+    const isTarget = btn.getAttribute('data-nav') === route.view;
+    if (isTarget) {
+      btn.classList.add('text-[#0f2540]', 'font-medium', 'border-[#1e5aa8]');
+      btn.classList.remove('text-[#4a627d]', 'border-transparent');
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.classList.remove('text-[#0f2540]', 'font-medium', 'border-[#1e5aa8]');
+      btn.classList.add('text-[#4a627d]', 'border-transparent');
+      btn.removeAttribute('aria-current');
+    }
+  });
+
+  if (route.view === 'design') {
+    activeDesignFilter = route.filter;
+    applyDesignFilterUI(route.filter);
+  }
+
+  if (route.scrollTo === 'contact') {
+    setTimeout(() => {
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: scroll ? 'smooth' : 'auto', block: 'start' });
+      }
+    }, 60);
+  } else if (scroll) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+/**
+ * Loads /data.json and hydrates all dynamic sections.
+ */
+async function loadPortfolioData() {
+  try {
+    const response = await fetch('/data.json');
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} while loading data.json`);
+    }
+    const data = await response.json();
+
+    renderAcademics(data.academics);
+    renderAchievementsList('home-achievements-list', data.achievements?.home);
+    renderContact(data.contact);
+    renderTechProjects(data.techProjects);
+
+    const expEl = document.getElementById('design-experience-text');
+    if (expEl && typeof data.designExperience === 'string') {
+      expEl.textContent = data.designExperience;
+    }
+
+    renderAchievementsList('design-achievements-list', data.achievements?.design);
+    renderDesignItems(data.designItems);
+    dataLoaded = true;
+
+    if (currentView === 'design') {
+      applyDesignFilterUI(activeDesignFilter);
+    } else if (currentView === 'home' && window.location.hash === '#contact') {
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }
+  } catch (err) {
+    console.error('Failed to load data.json:', err);
+    renderLoadError();
+  }
+}
+
+/**
+ * Navigates between '/', '/tech', and '/design' routes using History API.
+ * @param {'home' | 'tech' | 'design'} viewName
+ */
+function navigateTo(viewName) {
+  const path = viewName === 'tech' ? '/tech' : viewName === 'design' ? '/design' : '/';
+  applyRoute(path, '', { push: true, scroll: true });
+}
+
+/**
+ * Navigates to '/#contact' and smoothly scrolls to the Contact section.
+ */
+function scrollToContact() {
+  applyRoute('/', '#contact', { push: true, scroll: true });
+}
+
+/**
+ * Filters the Selected Work subsections on the Design page and updates the URL route.
+ * @param {'all' | 'posters' | 'videos' | 'carousels'} category
+ */
+function filterDesignWork(category) {
+  const normalized = DESIGN_CATEGORIES.includes(category) ? category : 'all';
+  const targetPath = normalized === 'all' ? '/design' : `/design/${normalized}`;
+  applyRoute(targetPath, '', { push: true, scroll: false });
+}
+
+/**
+ * Intercepts internal [data-route-link] anchor clicks for instant SPA routing
+ * while preserving normal browser new-tab/modifier-key behavior.
+ */
+document.addEventListener('click', (event) => {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+
+  const link = event.target.closest('a[data-route-link]');
+  if (!link) return;
+
+  const filter = link.getAttribute('data-filter');
+  if (filter) {
+    event.preventDefault();
+    filterDesignWork(filter);
+    return;
+  }
+
+  const href = link.getAttribute('href');
+  if (!href) return;
+
+  const url = new URL(href, window.location.origin);
+  if (url.origin !== window.location.origin) return;
+
+  event.preventDefault();
+  applyRoute(url.pathname, url.hash, { push: true, scroll: true });
+});
+
+// Sync view and filters when user clicks browser Back / Forward buttons
+window.addEventListener('popstate', () => {
+  applyRoute(window.location.pathname, window.location.hash, { push: false, scroll: true });
+});
 
 /**
  * Updates the active slide for interactive carousels.
@@ -825,4 +992,7 @@ async function copyEmail() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadPortfolioData);
+document.addEventListener('DOMContentLoaded', () => {
+  applyRoute(window.location.pathname, window.location.hash, { push: false, scroll: false });
+  loadPortfolioData();
+});
