@@ -274,6 +274,24 @@
       "link": null
     },
     {
+      "id": "new-year-instagram-post",
+      "title": "New Year Instagram Post",
+      "lightboxCaption": "New Year Instagram Post - HULT PRIZE HITK",
+      "category": "posters",
+      "type": "poster",
+      "description": "A new year graphic design to be posted on social media for the HULT PRIZE HITK organisation. The colours are based on the theme of HULT PRIZE. Made in Figma",
+      "tags": [
+        "New Year",
+        "Instagram Post",
+        "Hult Prize",
+        "Figma"
+      ],
+      "image": "assets/posters/web/new-year-instagram-post.webp",
+      "alt": "Happy New Year 2027 Instagram post for Hult Prize HITK",
+      "ariaLabel": "Enlarge New Year Instagram Post",
+      "link": null
+    },
+    {
       "id": "id-card-design",
       "title": "ID CARD Design",
       "lightboxCaption": "ID CARD - HULT PRIZE HITK",
