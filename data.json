@@ -183,13 +183,15 @@
     },
     {
       "id": "apple-x-lego",
-      "title": "Apple × Lego — iPad Block",
-      "lightboxCaption": "Apple × Lego — iPad Block",
+      "title": "Apple x Lego",
+      "lightboxCaption": "Concept Brand Collaboration",
       "category": "posters",
       "type": "poster",
-      "description": "Concept brand collaboration poster: “Build in blocks, Think in pixels.”",
+      "description": "A poster design for \"Concept Brand Collaboration between two un-related subjects\". AI was used in giving it a polished look, Designed in Canva",
       "tags": [
-        "Brand Mashup"
+        "Concept Brand Collaboration",
+        "Gemini",
+        "Canva"
       ],
       "image": "assets/posters/web/apple-x-lego.webp",
       "alt": "Apple x Lego iPad Block concept poster",
@@ -198,13 +200,14 @@
     },
     {
       "id": "where-is-my-train-x-doraemon",
-      "title": "Where Is My Train × Doraemon",
-      "lightboxCaption": "Where Is My Train × Doraemon",
+      "title": "Where Is My Train x Doraemon",
+      "lightboxCaption": "1st Prize - Dakshh '26",
       "category": "posters",
       "type": "poster",
-      "description": "Playful promotional mashup poster showcasing live train tracking and Howrah route visuals.",
+      "description": "A poster design for \"Concept Brand Collaboration between two un-related subjects\". This design won 1st Prize in the Designing Competition of Dakshh '26 in HITK. Made in Canva.",
       "tags": [
-        "Brand Mashup"
+        "Concept Brand Collaboration",
+        "Canva"
       ],
       "image": "assets/posters/web/where-is-my-train-x-doraemon.webp",
       "alt": "Where Is My Train x Doraemon promotional poster",
