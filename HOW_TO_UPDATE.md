@@ -36,7 +36,7 @@ Top-level keys:
 | --- | --- | --- |
 | `academics` | object | `degree`, `institution`, and `metrics` (array of strings). |
 | `contact` | object | `email` string and `socials` array (`id`, `label`, `url`). |
-| `designExperience` | string | Paragraph shown in the Experience card on the Design page. |
+| `designExperience` | array | Bullet points shown in the Experience card on the Design page (also accepts a single string). |
 | `achievements` | object | Two arrays: `home` (Achievements & Involvement) and `design` (Design page Achievements). |
 | `techProjects` | array | Tech project cards rendered on the Tech page. |
 | `designItems` | array | All posters, videos, and carousels rendered on the Design page. |
@@ -158,7 +158,7 @@ All design work lives inside the `designItems` array. The `type` field controls 
 ## Update Achievements, Academics, Experience, or Contact
 
 - **Achievements (`achievements.home` & `achievements.design`)**: Add objects with `id`, `title`, `description`, `category`, and `visible`. Set `"visible": false` to hide an entry without deleting it from `data.json`.
-- **Design Experience (`designExperience`)**: Edit the single string directly.
+- **Design Experience (`designExperience`)**: Add or edit strings in the array (each renders as a bullet point).
 - **Academics (`academics`)**: Update `degree`, `institution`, or items in `metrics`.
 - **Contact (`contact`)**: Update `email` or add items to `socials` (`id`, `label`, `url`). Built-in brand icons exist for `github`, `linkedin`, `behance`, and `instagram`; any other `id` automatically uses a clean external-link icon.
 

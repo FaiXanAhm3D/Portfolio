@@ -33,20 +33,25 @@
       }
     ]
   },
-  "designExperience": "Working currently in the design team in HULT PRIZE HITK, PREVIOUSLY WORKED AS VIDEO EDITOR AND GRAPHICS DESIGNER FOR ANONYMOUS LEGION.",
+  "designExperience": [
+    "Design Team member of HULT PRIZE HITK.",
+    "Graphics Designer & Video Editor of Anonymous Legion.",
+    "3+ Years of Graphic Designing experience.",
+    "5+ Years of Video Editing experience."
+  ],
   "achievements": {
     "home": [
       {
-        "id": "home-hitk-poster",
-        "title": "1st Place",
-        "description": "HITK Poster Competition",
+        "id": "home-poster-collab",
+        "title": "1st place in Poster Making on \"Concept Brand Collaboration\"",
+        "description": "",
         "category": "award",
         "visible": true
       },
       {
-        "id": "home-thc-poster",
-        "title": "2nd Place",
-        "description": "THC Poster Competition",
+        "id": "home-poster-british-rule",
+        "title": "2nd Runners Up in Poster Making on \"Struggles of India during British Rule\"",
+        "description": "",
         "category": "award",
         "visible": true
       },
@@ -81,38 +86,17 @@
     ],
     "design": [
       {
-        "id": "design-hitk-poster",
-        "title": "1st Place",
-        "description": "HITK Poster Competition",
+        "id": "design-poster-collab",
+        "title": "1st place in Poster Making on \"Concept Brand Collaboration\"",
+        "description": "",
         "category": "award",
         "visible": true
       },
       {
-        "id": "design-thc-poster",
-        "title": "2nd Place",
-        "description": "THC Poster Competition",
+        "id": "design-poster-british-rule",
+        "title": "2nd Runners Up in Poster Making on \"Struggles of India during British Rule\"",
+        "description": "",
         "category": "award",
-        "visible": true
-      },
-      {
-        "id": "design-experience-years",
-        "title": "6–7 Years of Experience",
-        "description": "Graphic design, video editing, and videography",
-        "category": "experience",
-        "visible": true
-      },
-      {
-        "id": "design-pytorch-kolkata",
-        "title": "PyTorch Community Kolkata",
-        "description": "Design team contributor",
-        "category": "involvement",
-        "visible": true
-      },
-      {
-        "id": "design-tools",
-        "title": "Tools",
-        "description": "Canva, Premiere Pro, Figma, and After Effects",
-        "category": "tools",
         "visible": true
       }
     ]

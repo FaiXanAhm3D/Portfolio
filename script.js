@@ -121,6 +121,31 @@ function renderAcademics(academics) {
 }
 
 /**
+ * Renders the Experience bullet list on the Design page.
+ * Supports either an array of strings or a single string for backward compatibility.
+ */
+function renderDesignExperience(container, experience) {
+  container.textContent = '';
+
+  const items = Array.isArray(experience)
+    ? experience
+    : typeof experience === 'string' && experience.trim()
+      ? [experience.trim()]
+      : [];
+
+  items.forEach((entry) => {
+    const li = el('li', 'flex items-start gap-2.5');
+    const bullet = el('span', 'text-[#3b82c4] mt-0.5', '•');
+    bullet.setAttribute('aria-hidden', 'true');
+    const content = el('span', '', entry);
+
+    li.appendChild(bullet);
+    li.appendChild(content);
+    container.appendChild(li);
+  });
+}
+
+/**
  * Renders an achievements/involvement bullet list.
  */
 function renderAchievementsList(containerId, items) {
@@ -765,9 +790,9 @@ async function loadPortfolioData() {
     renderContact(data.contact);
     renderTechProjects(data.techProjects);
 
-    const expEl = document.getElementById('design-experience-text');
-    if (expEl && typeof data.designExperience === 'string') {
-      expEl.textContent = data.designExperience;
+    const expList = document.getElementById('design-experience-list');
+    if (expList) {
+      renderDesignExperience(expList, data.designExperience);
     }
 
     renderAchievementsList('design-achievements-list', data.achievements?.design);
