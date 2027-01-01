@@ -311,6 +311,52 @@ function renderTechProjects(projects) {
 }
 
 /**
+ * Creates a small downward chevron SVG for collapsible description toggles.
+ */
+function createChevronSvg() {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('class', 'w-3.5 h-3.5 transition-transform duration-200');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const path = document.createElementNS(svgNS, 'path');
+  path.setAttribute('stroke-linecap', 'round');
+  path.setAttribute('stroke-linejoin', 'round');
+  path.setAttribute('d', 'M19 9l-7 7-7-7');
+  svg.appendChild(path);
+
+  return svg;
+}
+
+/**
+ * Shows the description dropdown toggle only on posters whose description
+ * actually overflows 2 lines (or is currently expanded).
+ */
+function updatePosterDescriptionToggles() {
+  const toggles = document.querySelectorAll('.poster-desc-toggle');
+  toggles.forEach((btn) => {
+    const descId = btn.getAttribute('aria-controls');
+    const desc = descId ? document.getElementById(descId) : null;
+    if (!desc) return;
+    if (desc.clientHeight === 0 && desc.scrollHeight === 0) return;
+
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    const showBtn = isExpanded || desc.scrollHeight > desc.clientHeight + 1;
+    if (showBtn) {
+      btn.classList.remove('hidden');
+      btn.classList.add('inline-flex');
+    } else {
+      btn.classList.remove('inline-flex');
+      btn.classList.add('hidden');
+    }
+  });
+}
+
+/**
  * Creates a poster card element for the Design showcase.
  */
 function createPosterCard(item) {
@@ -340,7 +386,48 @@ function createPosterCard(item) {
   const body = el('div', 'p-4 flex-grow flex flex-col justify-between');
   const textWrap = el('div');
   textWrap.appendChild(el('h4', 'text-sm font-semibold text-[#0f2540]', item.title || ''));
-  textWrap.appendChild(el('p', 'mt-1 text-xs leading-relaxed text-[#4a627d]', item.description || ''));
+
+  const desc = el(
+    'p',
+    'poster-desc mt-1 text-xs leading-relaxed text-[#4a627d] line-clamp-2',
+    item.description || ''
+  );
+  const descId = `poster-desc-${item.id || Math.random().toString(36).slice(2, 8)}`;
+  desc.id = descId;
+  textWrap.appendChild(desc);
+
+  if (item.description) {
+    const toggleBtn = el(
+      'button',
+      'poster-desc-toggle mt-1.5 inline-flex items-center gap-1 font-mono text-[11px] text-[#1e5aa8] hover:text-[#0f2540] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e5aa8] rounded-sm'
+    );
+    toggleBtn.type = 'button';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-controls', descId);
+
+    const toggleLabel = el('span', 'poster-desc-toggle-label', 'Show more');
+    const chevron = createChevronSvg();
+    toggleBtn.appendChild(toggleLabel);
+    toggleBtn.appendChild(chevron);
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        desc.classList.add('line-clamp-2');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleLabel.textContent = 'Show more';
+        chevron.classList.remove('rotate-180');
+      } else {
+        desc.classList.remove('line-clamp-2');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleLabel.textContent = 'Show less';
+        chevron.classList.add('rotate-180');
+      }
+    });
+
+    textWrap.appendChild(toggleBtn);
+  }
+
   body.appendChild(textWrap);
 
   const tags = Array.isArray(item.tags) ? item.tags : [];
@@ -694,6 +781,10 @@ function applyDesignFilterUI(category) {
       btn.removeAttribute('aria-current');
     }
   });
+
+  if (dataLoaded && (category === 'all' || category === 'posters')) {
+    requestAnimationFrame(updatePosterDescriptionToggles);
+  }
 }
 
 /**
@@ -1015,6 +1106,19 @@ async function copyEmail() {
   } catch (err) {
     console.error('Unable to copy email:', err);
   }
+}
+
+let posterToggleResizeRaf = null;
+window.addEventListener('resize', () => {
+  if (currentView !== 'design') return;
+  if (posterToggleResizeRaf) cancelAnimationFrame(posterToggleResizeRaf);
+  posterToggleResizeRaf = requestAnimationFrame(updatePosterDescriptionToggles);
+});
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (currentView === 'design') updatePosterDescriptionToggles();
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
